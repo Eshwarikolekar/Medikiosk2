@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediKiosk | Smart Clinical Case-Taking & Triage Kiosk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+
+<body>
+
+  <!-- Top App Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">MediKiosk</div>
+        <div class="brand-sub">Smart OPD Check-In</div>
+      </div>
+    </div>
+
+    <!-- 4 Role Selector Tabs -->
+    <nav class="role-nav">
+      <button class="role-tab-btn active" data-role="kiosk">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Patient Check-In</span>
+      </button>
+      <button class="role-tab-btn" data-role="assisted">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span>Staff Desk</span>
+      </button>
+      <button class="role-tab-btn" data-role="admin">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span>Reception</span>
+      </button>
+      <button class="role-tab-btn" data-role="doctor">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span>Doctor</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Logged-in Staff Profile Pill -->
+      <div id="auth-user-pill" class="auth-user-pill">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span id="auth-user-name">Staff</span>
+        <button id="btn-logout"
+          style="background: none; border: none; color: #dc2626; cursor: pointer; font-size: 0.8rem; font-weight: 700; margin-left: 6px;"
+          title="Logout">Sign Out</button>
+      </div>
+
+      <!-- Language Selector (Strictly 3 languages: English, Hindi, Marathi) -->
+      <select id="global-lang-select" class="input-field"
+        style="padding: 6px 12px; font-size: 0.85rem; font-weight: 600;">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी (Hindi)</option>
+        <option value="mr">मराठी (Marathi)</option>
+      </select>
+
+      <!-- System Settings -->
+      <button id="btn-open-settings" class="btn-icon" title="System Settings">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- ===============================================================
+         VIEW 1: SELF-SERVICE PATIENT KIOSK
+         =============================================================== -->
+    <section id="view-kiosk" class="portal-view active">
+      <div class="kiosk-hero">
+        <!-- Prominent 3-Language Toggle Pills -->
+        <div class="kiosk-lang-pills">
+          <button type="button" class="kiosk-lang-pill active" data-lang="en">
+            <span>🇬🇧</span> English
+          </button>
+          <button type="button" class="kiosk-lang-pill" data-lang="hi">
+            <span>🇮🇳</span> हिन्दी
+          </button>
+          <button type="button" class="kiosk-lang-pill" data-lang="mr">
+            <span>🚩</span> मराठी
+          </button>
+        </div>
+
+        <h1 class="kiosk-welcome-title" data-i18n="welcome">Welcome to MediKiosk</h1>
+        <p class="kiosk-welcome-subtitle" data-i18n="welcomeSub">Fast, easy OPD check-in in a few simple steps
+        </p>
+      </div>
+
+      <!-- Kiosk Multi-Step Stepper -->
+      <div class="kiosk-stepper">
+        <div class="step-indicator active" data-step="1">
+          <div class="step-num">1</div>
+          <span data-i18n="step1">Start</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="2">
+          <div class="step-num">2</div>
+          <span data-i18n="step2">Your Details</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="3">
+          <div class="step-num">3</div>
+          <span data-i18n="step3">Health Issue</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="4">
+          <div class="step-num">4</div>
+          <span data-i18n="step4">Questions</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="5">
+          <div class="step-num">5</div>
+          <span data-i18n="step5">Reports</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="6">
+          <div class="step-num">6</div>
+          <span data-i18n="step6">Token</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Mode Select (New vs Returning) -->
+      <div id="kiosk-step-1" class="kiosk-step" style="max-width: 780px; margin: 0 auto;">
+        <div class="mode-card-grid">
+          <div id="btn-mode-new" class="mode-card">
+            <div class="mode-card-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+            </div>
+            <h3 class="mode-card-title" data-i18n="newPatient">New Patient</h3>
+            <p class="mode-card-desc" data-i18n="newPatientDesc">First time here? Enter your details to get an OPD
+              token.</p>
+            <button class="btn-primary" style="margin-top: 22px; width: 100%;" data-i18n="startBtn">Start Check-In
+              &rarr;</button>
+          </div>
+
+          <div id="btn-mode-lookup" class="mode-card">
+            <div class="mode-card-icon">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="mode-card-title" data-i18n="returningPatient">Returning Patient</h3>
+            <p class="mode-card-desc" data-i18n="returningPatientDesc">Visited before? Enter your MediID or phone number
+              to
+              autofill.</p>
+            <button class="btn-secondary" style="margin-top: 22px; width: 100%; justify-content: center;"
+              data-i18n="lookupBtn">Find My Record
+              &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Demographics Form -->
+      <div id="kiosk-step-2" class="kiosk-step" style="display: none; max-width: 660px; margin: 0 auto;">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="step2">Your Details</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 3px;">Step 2 of 6 &mdash; Basic
+                patient details</p>
+            </div>
+          </div>
+          <form id="patient-reg-form">
+            <div class="input-group">
+              <label class="input-label" data-i18n="nameLabel">Full Name</label>
+              <input type="text" id="reg-name" class="input-field" placeholder="Enter patient's full name"
+                data-i18n-placeholder="namePlaceholder" required>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="input-group">
+                <label class="input-label" data-i18n="ageLabel">Age (Years)</label>
+                <input type="number" id="reg-age" class="input-field" placeholder="0 - 99" min="0" max="99" step="1"
+                  inputmode="numeric" title="Enter age between 0 and 99" required>
+              </div>
+              <div class="input-group">
+                <label class="input-label" data-i18n="genderLabel">Gender</label>
+                <select id="reg-gender" class="input-field" required>
+                  <option value="Male" data-i18n="male">Male</option>
+                  <option value="Female" data-i18n="female">Female</option>
+                  <option value="Other" data-i18n="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label class="input-label" data-i18n="phoneLabel">Mobile Phone Number</label>
+              <input type="tel" id="reg-phone" class="input-field" placeholder="10-digit mobile number"
+                pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric"
+                title="Enter a valid 10-digit mobile number" required>
+            </div>
+
+            <!-- Visual Department Selector Cards -->
+            <div class="input-group">
+              <label class="input-label" data-i18n="deptLabel">Preferred OPD Department</label>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="deptHint">Select
+                the department that best matches your symptoms:</p>
+
+              <div class="dept-card-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; margin-bottom: 8px;">
+                <div class="dept-card-select active" data-dept="General Medicine">
+                  <div style="font-size: 1.5rem;">🩺</div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-top: 4px;"
+                    data-i18n="deptGeneral">General Medicine</div>
+                </div>
+                <div class="dept-card-select" data-dept="Orthopedics">
+                  <div style="font-size: 1.5rem;">🦴</div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-top: 4px;"
+                    data-i18n="deptOrtho">Orthopedics</div>
+                </div>
+                <div class="dept-card-select" data-dept="Cardiology">
+                  <div style="font-size: 1.5rem;">❤️</div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-top: 4px;"
+                    data-i18n="deptCardio">Cardiology</div>
+                </div>
+                <div class="dept-card-select" data-dept="Pediatrics">
+                  <div style="font-size: 1.5rem;">👶</div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-top: 4px;"
+                    data-i18n="deptPeds">Pediatrics</div>
+                </div>
+                <div class="dept-card-select" data-dept="ENT">
+                  <div style="font-size: 1.5rem;">👂</div>
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-top: 4px;"
+                    data-i18n="deptEnt">ENT</div>
+                </div>
+              </div>
+
+              <select id="reg-dept" class="input-field" style="display: none;">
+                <option value="General Medicine">General Medicine</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="ENT">ENT</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 24px;">
+              <button type="button" class="btn-secondary" onclick="KioskController.showStep(1)"
+                data-i18n="backBtn">&larr; Back</button>
+              <button type="submit" class="btn-primary" style="flex: 1;" data-i18n="nextBtn">Continue to Symptoms
+                &rarr;</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Step 3: Presenting Chief Complaint -->
+      <div id="kiosk-step-3" class="kiosk-step" style="display: none; max-width: 660px; margin: 0 auto;">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="complaintLabel">What brings you in today?</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 3px;" data-i18n="complaintHint">
+                Briefly describe your health problem (for example: fever, cough, chest pain, knee pain).
+              </p>
+            </div>
+            <span id="kiosk-step3-dept-badge" class="badge badge-priority">General Medicine</span>
+          </div>
+
+          <div style="position: relative; margin-top: 12px;">
+            <textarea id="chief-complaint-input" class="input-field"
+              style="width: 100%; height: 110px; resize: none; font-size: 1.05rem;"
+              placeholder="Type your symptoms here or click the microphone to speak..."
+              data-i18n-placeholder="complaintPlaceholder"></textarea>
+            <button id="btn-voice-complaint" type="button" class="btn-voice"
+              style="position: absolute; bottom: 12px; right: 12px;" title="Voice input"
+              onclick="KioskController.toggleVoiceRecording('chief-complaint-input')">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 22px; height: 22px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              </svg>
+            </button>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;" data-i18n="voiceHint">
+            Click microphone to speak in English, Hindi, or Marathi
+          </div>
+
+          <!-- Common Complaint Shortcut Tags (Dynamically rendered in chosen language) -->
+          <div style="margin-top: 16px;">
+            <span style="font-size: 0.82rem; font-weight: 700; color: #475569;" data-i18n="quickSelection">Common
+              Symptoms (One-tap select):</span>
+            <div id="kiosk-symptom-pills" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+              <!-- Populated dynamically via KioskController.renderSymptomPills() -->
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button type="button" class="btn-secondary" onclick="KioskController.showStep(2)" data-i18n="backBtn">&larr;
+              Back</button>
+            <button id="btn-submit-complaint" type="button" class="btn-primary" style="flex: 1;"
+              data-i18n="startAiInterviewBtn">Start AI Clinical Interview &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: AI Conversational Chatbot Engine -->
+      <div id="kiosk-step-4" class="kiosk-step" style="display: none; max-width: 720px; margin: 0 auto;">
+        <div class="glass-card" style="padding: 18px;">
+          <div class="card-header" style="margin-bottom: 12px;">
+            <div>
+              <h3 class="card-title" data-i18n="aiIntakeTitle">Quick Health Questions</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;" data-i18n="aiIntakeSub">Answer a
+                few short questions so your doctor knows what is going on.</p>
+            </div>
+            <span class="badge badge-routine" id="ai-active-badge">Ready</span>
+          </div>
+
+          <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+              <!-- Chat bubbles will be appended dynamically -->
+            </div>
+
+            <!-- Quick Response Suggestions -->
+            <div id="quick-response-pills" class="quick-response-pills" style="padding: 0 16px 10px;"></div>
+
+            <!-- Chat Input Bar -->
+            <div class="chat-input-bar">
+              <button id="btn-voice-chat" type="button" class="btn-voice" title="Speak Answer"
+                onclick="KioskController.toggleVoiceRecording('chat-patient-input')">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                  style="width: 20px; height: 20px;">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+              </button>
+              <input type="text" id="chat-patient-input" class="input-field" style="flex: 1;"
+                placeholder="Type your answer or click a quick response above..."
+                data-i18n-placeholder="typeAnswerHint">
+              <button id="btn-chat-send" class="btn-primary" style="padding: 10px 20px;"
+                data-i18n="sendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Document Upload & OCR Ingestion -->
+      <div id="kiosk-step-5" class="kiosk-step" style="display: none; max-width: 660px; margin: 0 auto;">
+        <div class="glass-card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="uploadTitle">Upload Reports or Photos (Optional)</h3>
+            <span class="badge badge-neutral">Optional</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;" data-i18n="uploadSub">
+            Have a past lab report, prescription, or injury photo? Add it here, or skip to get your token.
+          </p>
+
+          <div class="upload-dropzone">
+            <div
+              style="width: 56px; height: 56px; border-radius: 16px; background: #e0f2fe; color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 1px solid #bae6fd;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 28px; height: 28px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <div style="margin-bottom: 16px;">
+              <select id="doc-type-select" class="input-field"
+                style="max-width: 280px; margin: 0 auto; display: inline-block;">
+                <option value="LAB_REPORT">Lab Report (Blood / Urine)</option>
+                <option value="PRESCRIPTION">Doctor Prescription</option>
+                <option value="XRAY">X-Ray / Scan</option>
+                <option value="INJURY_PHOTO">Injury Photo</option>
+                <option value="OTHER">Others</option>
+              </select>
+            </div>
+
+            <input type="file" id="doc-file-input" accept="image/*,.pdf" style="display: none;">
+            <button type="button" class="btn-primary" onclick="document.getElementById('doc-file-input').click()">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 20px; height: 20px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Choose File or Photo
+            </button>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 12px;">Accepted files: JPG, PNG, or PDF
+            </p>
+          </div>
+
+          <!-- Uploaded files list -->
+          <div id="uploaded-docs-list" style="margin-top: 18px;"></div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 28px;">
+            <button type="button" class="btn-secondary" onclick="KioskController.showStep(4)" data-i18n="backBtn">&larr;
+              Back</button>
+            <button type="button" class="btn-primary kiosk-btn-large" onclick="KioskController.finishIntake()"
+              data-i18n="finishBtn">Generate OPD Token & Slip &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: Confirmation & Token Slip Generator -->
+      <div id="kiosk-step-6" class="kiosk-step" style="display: none; max-width: 600px; margin: 0 auto;">
+        <div class="glass-card token-confirmation-card" style="text-align: center;">
+          <div class="token-success-ring">
+            <svg fill="none" viewBox="0 0 24 24" stroke="#10b981" stroke-width="3" style="width: 32px; height: 32px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;"
+            data-i18n="successTitle">Registration Complete!</h2>
+          <p style="color: var(--text-muted); margin-top: 4px; margin-bottom: 22px;" data-i18n="tokenIssued">Your OPD
+            token is ready. Please wait in the OPD area until your number is called.</p>
+
+          <!-- Digital Token Slip Card -->
+          <div class="token-slip-card">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 16px;">
+              <div>
+                <div style="font-size: 1.1rem; font-weight: 800; color: #0284c7;">MEDIKIOSK APPOINTMENT TOKEN</div>
+                <div style="font-size: 0.75rem; color: #64748b;">Apex Govt Hospital Smart OPD</div>
+              </div>
+              <div
+                style="text-align: right; background: #f0f9ff; border: 1.5px solid #0284c7; border-radius: 8px; padding: 6px 14px;">
+                <div style="font-size: 0.7rem; font-weight: 800; color: #0369a1; text-transform: uppercase;">Token
+                  Number</div>
+                <div id="token-seq" style="font-size: 2.2rem; font-weight: 900; color: #0284c7; line-height: 1;">#001
+                </div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem;">
+              <div><b>MediID:</b> <span id="token-medi-id"
+                  style="font-family: monospace; font-weight: 700; color: #0284c7;">MK-2026-XXXXXX</span></div>
+              <div><b>Patient:</b> <span id="token-patient-name" style="font-weight: 600;">-</span></div>
+              <div><b>Department:</b> <span id="token-dept" style="font-weight: 600;">General Medicine</span></div>
+              <div><b>Queue Status:</b> <span class="badge badge-routine">DISPATCHED</span></div>
+            </div>
+
+            <div
+              style="margin-top: 16px; font-size: 0.85rem; color: #475569; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 12px; font-weight: 500;">
+              Please proceed to the OPD waiting lounge. Your Token Number will be called when it is your turn.
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn-primary" onclick="KioskController.printSlip()" data-i18n="printSlip">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 20px; height: 20px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Print Thermal Intake Slip (PDF)
+            </button>
+            <button class="btn-secondary" style="margin-top: 8px; justify-content: center;"
+              onclick="KioskController.init('SELF_KIOSK')" data-i18n="finishReturnBtn">
+              Done &mdash; Next Patient
+            </button>
+          </div>
+        </div>
+      </div>
+    </section> <!-- ===============================================================
+         VIEW 2: STAFF-ASSISTED PATIENT REGISTRATION & TRIAGE COUNTER
+         =============================================================== -->
+    <section id="view-assisted" class="portal-view">
+      <!-- Staff Header with Quick Preset Bar -->
+      <div class="glass-card" style="max-width: 1100px; margin: 0 auto 20px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="badge badge-priority" style="font-size: 0.82rem; padding: 4px 10px;">Operator Mode</span>
+              <span id="vitals-alert-badge" class="badge badge-emergency" style="display: none;">Normal Vitals</span>
+            </div>
+            <h2 class="card-title" style="margin-top: 6px; font-size: 1.4rem;" data-i18n="assistedTitle">Staff-Assisted
+              Patient Intake Desk</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;" data-i18n="assistedSub">
+              Rapid clinical intake counter for desk attendants, triage nurses, and receptionists helping patients.
+            </p>
+          </div>
+
+          <!-- Quick Test Demo Fill Presets -->
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">⚡
+              Quick Fill Demo Presets:</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <button type="button" id="btn-demo-cardio" class="demo-pill-btn"
+                title="Autofill Senior Cardiac Patient">❤️ Cardiac Emergency</button>
+              <button type="button" id="btn-demo-fever" class="demo-pill-btn" title="Autofill High Fever Patient">🌡️
+                High Fever & Cough</button>
+              <button type="button" id="btn-demo-ortho" class="demo-pill-btn" title="Autofill Ortho Trauma Patient">🦴
+                Ortho Trauma</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Latest Issued Token Notification Card on Desk -->
+      <div id="assisted-latest-token-banner" class="glass-card"
+        style="display: none; max-width: 1100px; margin: 0 auto 16px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid #0284c7; padding: 16px 20px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div
+              style="background: #0284c7; color: #ffffff; border-radius: 10px; padding: 6px 16px; text-align: center; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
+              <div
+                style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9;">
+                OPD Token</div>
+              <div id="assisted-banner-token" style="font-size: 2.2rem; font-weight: 900; line-height: 1.1;">#001</div>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 800; font-size: 1.15rem; color: #0f172a;" id="assisted-banner-name">Patient
+                  Name</span>
+                <span class="badge"
+                  style="background: #bae6fd; color: #0369a1; font-family: monospace; font-weight: 700;"
+                  id="assisted-banner-mediid">MK-2026-XXXXXX</span>
+                <span id="assisted-banner-priority" class="badge badge-routine">ROUTINE</span>
+              </div>
+              <div style="font-size: 0.85rem; color: #334155; margin-top: 4px;">
+                <b>Department:</b> <span id="assisted-banner-dept">General Medicine</span> &bull;
+                <b>Assigned Room:</b> <span id="assisted-banner-room">Room 101</span> &bull;
+                <span style="color: #16a34a; font-weight: 700;">✓ Dispatched to Reception Desk & Doctor Consultation
+                  Queue</span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="btn-assisted-banner-print" class="btn-primary"
+              style="padding: 8px 16px; font-size: 0.85rem;">
+              🖨️ Print Token Slip
+            </button>
+            <button type="button" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;"
+              onclick="App.attemptRoleSwitch('admin')">
+              📋 Open in Reception Desk &rarr;
+            </button>
+            <button type="button" class="btn-secondary" style="padding: 8px 12px; font-size: 0.85rem;"
+              onclick="document.getElementById('assisted-latest-token-banner').style.display='none'">
+              Dismiss
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Comprehensive Staff Registration & Vitals Form -->
+      <div class="glass-card" style="max-width: 1100px; margin: 0 auto;">
+        <form id="staff-assisted-form">
+          <div class="assisted-form-grid">
+
+            <!-- Left Column: Patient Demographics & Routing -->
+            <div>
+              <div
+                style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);">
+                <div
+                  style="width: 28px; height: 28px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">
+                  1</div>
+                <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a;">Patient Identity & Attendant</h3>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label" data-i18n="nameLabel">Full Name *</label>
+                <input type="text" id="staff-patient-name" class="input-field" placeholder="Patient's Full Name"
+                  required>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="input-group">
+                  <label class="input-label" data-i18n="ageLabel">Age (Years) *</label>
+                  <input type="number" id="staff-patient-age" class="input-field" placeholder="0 - 99" min="0" max="99"
+                    step="1" inputmode="numeric" title="Enter age between 0 and 99" required>
+                </div>
+                <div class="input-group">
+                  <label class="input-label" data-i18n="genderLabel">Gender *</label>
+                  <select id="staff-patient-gender" class="input-field" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="input-group">
+                  <label class="input-label" data-i18n="phoneLabel">Mobile Phone *</label>
+                  <input type="tel" id="staff-patient-phone" class="input-field" placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric"
+                    title="Enter a valid 10-digit mobile number" required>
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Patient Primary Language</label>
+                  <select id="staff-patient-lang" class="input-field">
+                    <option value="Marathi">मराठी (Marathi)</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">हिन्दी (Hindi)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Attendant / Accompanying Person -->
+              <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; margin-top: 4px;">
+                <div class="input-group">
+                  <label class="input-label" data-i18n="attendantLabel">Accompanying Attendant Name</label>
+                  <input type="text" id="staff-attendant-name" class="input-field"
+                    placeholder="Relative / Attendant Name">
+                </div>
+                <div class="input-group">
+                  <label class="input-label" data-i18n="relationLabel">Relationship</label>
+                  <input type="text" id="staff-attendant-rel" class="input-field"
+                    placeholder="e.g. Son, Spouse, Parent">
+                </div>
+              </div>
+
+              <!-- OPD Department & Room Dispatch -->
+              <div style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-subtle);">
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px;">
+                  <div class="input-group">
+                    <label class="input-label" data-i18n="deptLabel">OPD Department *</label>
+                    <select id="staff-dept-select" class="input-field">
+                      <option value="General Medicine">General Medicine</option>
+                      <option value="Orthopedics">Orthopedics</option>
+                      <option value="Cardiology">Cardiology</option>
+                      <option value="Pediatrics">Pediatrics</option>
+                      <option value="ENT">ENT</option>
+                    </select>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Assigned Room</label>
+                    <input type="text" id="staff-room-input" class="input-field" value="Room 101"
+                      placeholder="Room 101">
+                  </div>
+                </div>
+
+                <!-- Triage Urgency Priority Selector -->
+                <div class="input-group" style="margin-top: 6px;">
+                  <label class="input-label" data-i18n="priorityLabel">Triage Priority Level</label>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                    <label class="priority-radio-card routine">
+                      <input type="radio" name="staff-priority" value="ROUTINE" checked>
+                      <span>🟢 Routine</span>
+                    </label>
+                    <label class="priority-radio-card priority">
+                      <input type="radio" name="staff-priority" value="PRIORITY">
+                      <span>🟡 Priority</span>
+                    </label>
+                    <label class="priority-radio-card emergency">
+                      <input type="radio" name="staff-priority" value="EMERGENCY">
+                      <span>🔴 Emergency</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Staff Triage Vitals & Clinical History -->
+            <div>
+              <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle);">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <div
+                    style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">
+                    2</div>
+                  <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a;" data-i18n="vitalsTitle">Vital Signs
+                    & Triage</h3>
+                </div>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Recorded by Nurse / Desk</span>
+              </div>
+
+              <!-- 6 Vitals Grid -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="bpLabel">BP (mmHg)</span>
+                  <input type="text" id="vital-bp" class="vitals-input-field" placeholder="120/80">
+                </div>
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="pulseLabel">Pulse (bpm)</span>
+                  <input type="number" id="vital-pulse" class="vitals-input-field" placeholder="76">
+                </div>
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="spo2Label">SpO2 (%)</span>
+                  <input type="number" id="vital-spo2" class="vitals-input-field" placeholder="98" min="50" max="100">
+                </div>
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="tempLabel">Temp (°F)</span>
+                  <input type="number" id="vital-temp" step="0.1" class="vitals-input-field" placeholder="98.6">
+                </div>
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="sugarLabel">Sugar (mg/dL)</span>
+                  <input type="number" id="vital-sugar" class="vitals-input-field" placeholder="110">
+                </div>
+                <div class="vitals-input-box">
+                  <span class="vitals-input-label" data-i18n="weightLabel">Weight (kg)</span>
+                  <input type="number" id="vital-weight" class="vitals-input-field" placeholder="65">
+                </div>
+              </div>
+
+              <!-- Presenting Chief Complaints -->
+              <div class="input-group">
+                <label class="input-label" data-i18n="complaintLabel">Chief Complaint & Clinical Symptoms *</label>
+                <textarea id="staff-complaint-input" class="input-field"
+                  style="width: 100%; height: 80px; resize: none; font-size: 0.95rem;"
+                  placeholder="e.g. Severe chest tightness with sweating, fever for 5 days..." required></textarea>
+              </div>
+
+              <!-- Assistance Tags -->
+              <div class="input-group">
+                <label class="input-label" style="font-size: 0.8rem; margin-bottom: 6px;">Staff Assistance
+                  Considerations:</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <label class="staff-checkbox-tag">
+                    <input type="checkbox" name="staff-assist-tags" value="WHEELCHAIR"> ♿ Wheelchair Needed
+                  </label>
+                  <label class="staff-checkbox-tag">
+                    <input type="checkbox" name="staff-assist-tags" value="ELDERLY"> 👴 Elderly / Fall Risk
+                  </label>
+                  <label class="staff-checkbox-tag">
+                    <input type="checkbox" name="staff-assist-tags" value="PEDIATRIC"> 👶 Pediatric Case
+                  </label>
+                  <label class="staff-checkbox-tag">
+                    <input type="checkbox" name="staff-assist-tags" value="TRAUMA"> 🩹 Acute Trauma
+                  </label>
+                  <label class="staff-checkbox-tag">
+                    <input type="checkbox" name="staff-assist-tags" value="ILLITERATE"> 📖 Unable to Read / Write
+                  </label>
+                </div>
+              </div>
+
+              <!-- Staff Notes -->
+              <div class="input-group">
+                <label class="input-label">Staff / Nurse Observations & Notes</label>
+                <input type="text" id="staff-notes-input" class="input-field"
+                  placeholder="e.g. Attendant given thermal slip, patient waiting in corridor outside Room 101">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div
+            style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-subtle);">
+            <button type="button" id="btn-staff-reset" class="btn-secondary" style="padding: 12px 24px;">Reset
+              Form</button>
+            <button type="submit" id="btn-staff-submit" class="btn-primary"
+              style="padding: 12px 32px; font-size: 1.05rem;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 20px; height: 20px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span data-i18n="registerAndPrintBtn">Register Patient & Issue OPD Token Slip &rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Staff Token Slip Modal -->
+      <div id="staff-token-modal" class="modal-backdrop">
+        <div class="modal-content" style="max-width: 500px; text-align: center;">
+          <div
+            style="width: 56px; height: 56px; background: rgba(16, 185, 129, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="#10b981" stroke-width="3" style="width: 28px; height: 28px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a;">OPD Registration Complete!</h2>
+          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 18px;">Patient registered and dispatched to
+            doctor consultation queue.</p>
+
+          <div
+            style="background: #e0f2fe; border: 2px solid #0284c7; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 14px;">
+            <div
+              style="font-size: 0.75rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em;">
+              OPD Token Number</div>
+            <div id="staff-modal-token"
+              style="font-size: 2.6rem; font-weight: 900; color: #0284c7; line-height: 1.1; margin: 4px 0;">#001</div>
+            <div style="font-size: 0.75rem; color: #64748b; font-weight: 600;">Dispatched to Reception & Doctor Console
+            </div>
+          </div>
+
+          <div
+            style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: var(--radius-md); padding: 14px; text-align: left; margin-bottom: 18px;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px;">
+              <div>
+                <div style="font-size: 0.72rem; color: #64748b; font-weight: 700;">MEDIKIOSK ID</div>
+                <div id="staff-modal-mediid"
+                  style="font-family: monospace; font-weight: 800; font-size: 1.05rem; color: #0f172a;">MK-2026-XXXXXX
+                </div>
+              </div>
+              <div>
+                <span id="staff-modal-priority" class="badge badge-routine">ROUTINE</span>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.88rem;">
+              <div><b>Patient:</b> <span id="staff-modal-name">-</span></div>
+              <div><b>Department:</b> <span id="staff-modal-dept">-</span></div>
+              <div><b>Assigned Room:</b> <span id="staff-modal-room">Room 101</span></div>
+              <div><b>Status:</b> <span class="badge badge-priority">TRIAGED</span></div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="btn-staff-modal-print" class="btn-primary" style="width: 100%;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 18px; height: 18px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Print Thermal Token Slip (PDF)
+            </button>
+            <button id="btn-staff-modal-pdf" class="btn-secondary" style="width: 100%;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 18px; height: 18px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download Clinical Briefing Note (PDF)
+            </button>
+            <button id="btn-close-staff-modal" class="btn-secondary" style="margin-top: 6px;">Next Patient
+              &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 3: RECEPTION / ADMIN MANAGEMENT CONSOLE
+         =============================================================== -->
+    <section id="view-admin" class="portal-view">
+      <!-- Live Statistics Bar -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <div id="stat-total-today" class="stat-val">0</div>
+            <div class="stat-label">Total Registered Today</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #fbbf24; background: rgba(245, 158, 11, 0.15);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div id="stat-waiting" class="stat-val">0</div>
+            <div class="stat-label">In Queue (Triaged)</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #38bdf8; background: rgba(56, 189, 248, 0.15);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <div id="stat-with-doc" class="stat-val">0</div>
+            <div class="stat-label">With Doctor in Room</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #ef4444; background: rgba(239, 68, 68, 0.15);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <div id="stat-emerg" class="stat-val">0</div>
+            <div class="stat-label">High Priority / Emergency</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue Filters & Actions -->
+      <div class="glass-card" style="margin-bottom: 20px; padding: 16px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1;">
+            <input type="text" id="admin-search-input" class="input-field" placeholder="Search MediID, Name, Phone..."
+              style="min-width: 180px;">
+            <select id="admin-dept-filter" class="input-field" style="width: auto;">
+              <option value="ALL">All Departments</option>
+              <option value="General Medicine">General Medicine</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="ENT">ENT</option>
+            </select>
+            <select id="admin-status-filter" class="input-field" style="width: auto;">
+              <option value="ALL">All Statuses</option>
+              <option value="WAITING">Waiting (Registered / Triaged)</option>
+              <option value="WITH_DOCTOR">With Doctor</option>
+              <option value="REFERRED">Sent for Tests</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+
+            <!-- Date & Month Intake Filter -->
+            <div class="date-filter-group">
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">DATE:</span>
+              <input type="date" id="admin-date-filter" class="input-field"
+                style="padding: 5px 8px; font-size: 0.78rem; width: 135px;" title="Filter encounters by specific date">
+              <span
+                style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; margin-left: 2px;">MONTH:</span>
+              <input type="month" id="admin-month-filter" class="input-field"
+                style="padding: 5px 8px; font-size: 0.78rem; width: 130px;" title="Filter encounters by month">
+              <button id="btn-clear-date-filters" type="button" class="btn-icon"
+                style="width: 26px; height: 26px; font-size: 0.85rem;" title="Reset Date/Month Filters">&times;</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-secondary" onclick="DbInspectorController.openModal()"
+              style="border-color: #0284c7; color: #38bdf8;" title="View Live Backend Database Tables">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 16px; height: 16px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+              DB Inspector
+            </button>
+            <button class="btn-secondary" onclick="AdminController.refreshQueue()">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 16px; height: 16px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Simple 1-Click Status Filter Pills -->
+        <div class="admin-filter-pills" id="admin-quick-status-pills">
+          <button type="button" class="filter-pill active" data-status="ALL">All Patients</button>
+          <button type="button" class="filter-pill" data-status="WAITING">Waiting</button>
+          <button type="button" class="filter-pill" data-status="WITH_DOCTOR">With Doctor</button>
+          <button type="button" class="filter-pill filter-pill-tests" data-status="REFERRED">🧪 Sent for Tests</button>
+          <button type="button" class="filter-pill" data-status="COMPLETED">Completed</button>
+        </div>
+      </div>
+
+      <!-- Master Queue Table -->
+      <div class="table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Token #</th>
+              <th>Patient & Contact</th>
+              <th>Department</th>
+              <th>Clinical Symptoms & Notes</th>
+              <th>Triage Vitals</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Room & Origin</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-queue-tbody">
+            <!-- Populated via admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 4: ATTENDING DOCTOR CLINICAL DASHBOARD
+         =============================================================== -->
+    <section id="view-doctor" class="portal-view">
+      <div class="doctor-layout">
+
+        <!-- Queue Sidebar -->
+        <div class="doc-queue-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <div>
+              <h4 style="font-size: 0.98rem; font-weight: 800; color: #0f172a;">Patient Queue</h4>
+              <div id="doc-profile-banner" style="font-size: 0.72rem; color: var(--primary); font-weight: 700;"></div>
+            </div>
+            <button class="btn-icon" style="width: 30px; height: 30px;" onclick="DoctorController.refreshQueue()"
+              title="Refresh Queue">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                style="width: 14px; height: 14px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Separate Bar 1: Emergency & High Priority Cases -->
+          <div id="doctor-emergency-bar" class="doc-queue-section doc-queue-section-emergency">
+            <div class="doc-queue-section-header emergency">
+              <span>🚨 Emergency / Priority</span>
+              <span id="doc-emerg-count" class="badge badge-emergency">0</span>
+            </div>
+            <div id="doctor-emergency-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Separate Bar 2: Routine Patients Sent by Reception Admin -->
+          <div id="doctor-assigned-bar" class="doc-queue-section doc-queue-section-assigned">
+            <div class="doc-queue-section-header assigned">
+              <span>📋 Sent by Reception</span>
+              <span id="doc-assigned-count" class="badge badge-neutral">0</span>
+            </div>
+            <div id="doctor-assigned-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Screen Main Cockpit -->
+        <div class="doc-main-panel">
+
+          <!-- Left: Clinical EHR & AI Summary Pane -->
+          <div class="clinical-summary-pane">
+            <div class="glass-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="doc-patient-name" class="card-title">-</h3>
+                  <div id="doc-patient-info" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">-
+                  </div>
+                </div>
+                <div
+                  style="text-align: right; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+                  <span id="doc-token-display" class="badge"
+                    style="background:#0284c7; color:#fff; font-weight:800; font-size:0.88rem;">Token #001</span>
+                  <span id="doc-priority-badge" class="badge badge-routine">ROUTINE TRIAGE</span>
+                  <div id="doc-medi-id"
+                    style="font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #0284c7;">-</div>
+                </div>
+              </div>
+
+              <!-- Red Flag Warning Banner -->
+              <div id="doc-red-flag-banner"
+                style="display: none; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px;">
+                <div
+                  style="display: flex; align-items: center; gap: 8px; color: #dc2626; font-weight: 800; font-size: 0.88rem;">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    style="width: 18px; height: 18px;">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  CRITICAL: Potential Red-Flag Clinical Indicators Detected
+                </div>
+                <p style="font-size: 0.82rem; color: #991b1b; margin-top: 4px;">Patient reported high-risk symptoms
+                  during intake. Immediate priority consultation recommended.</p>
+              </div>
+
+              <!-- Chief Complaint -->
+              <div style="margin-bottom: 16px;">
+                <div
+                  style="font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em;">
+                  Main Health Issue</div>
+                <div id="doc-chief-complaint"
+                  style="font-size: 1.05rem; color: #0f172a; font-weight: 700; margin-top: 4px;">-</div>
+              </div>
+
+              <!-- AI Structured History (HPI) -->
+              <div style="margin-bottom: 16px;">
+                <div
+                  style="font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em;">
+                  Patient Summary</div>
+                <p id="doc-ai-hpi"
+                  style="font-size: 0.92rem; color: #1e293b; line-height: 1.6; margin-top: 6px; background: #f8fafc; padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+                  -</p>
+              </div>
+
+              <!-- Duration & Associated Symptoms -->
+              <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-bottom: 16px;">
+                <div>
+                  <div
+                    style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">
+                    Duration</div>
+                  <div id="doc-ai-duration"
+                    style="font-size: 0.9rem; font-weight: 600; color: #0284c7; margin-top: 4px;">-</div>
+                </div>
+                <div>
+                  <div
+                    style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">
+                    Associated Symptoms</div>
+                  <div id="doc-associated-symptoms" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">-
+                  </div>
+                </div>
+              </div>
+
+              <!-- Consultation Notes & Diagnosis -->
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-top: 16px;">
+                <div class="input-group">
+                  <label class="input-label">Diagnosis</label>
+                  <input type="text" id="doc-diagnosis-input" class="input-field"
+                    placeholder="e.g. Viral Fever / Acute Bronchitis">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Medicines & Advice</label>
+                  <textarea id="doc-notes-input" class="input-field" style="height: 80px; resize: none;"
+                    placeholder="Enter medicines, dosage, and follow-up advice..."></textarea>
+                </div>
+
+                <!-- Action Triggers -->
+                <div style="display: flex; gap: 10px; margin-top: 16px;">
+                  <button id="btn-doc-complete" class="btn-primary" style="flex: 1;">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      style="width: 18px; height: 18px;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Complete Visit
+                  </button>
+                  <button id="btn-doc-refer" class="btn-secondary" style="color: #b45309;">
+                    Send for Tests
+                  </button>
+                  <button id="btn-doc-pdf" class="btn-secondary" title="Download Visit Summary PDF">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      style="width: 18px; height: 18px;">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Diagnostic Drawer (Images & OCR side-by-side) -->
+          <div class="diagnostics-drawer">
+            <!-- Container for Photo Acquired Details & OCR Insights -->
+            <div id="doc-photo-intelligence"></div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">Extracted Lab Values</h3>
+              </div>
+              <div class="table-wrapper">
+                <table class="lab-table-mini">
+                  <thead>
+                    <tr>
+                      <th>Test</th>
+                      <th>Result</th>
+                      <th>Normal Range</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="doc-ocr-tbody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Visual Imagery Panel (X-Rays, Scans with Watermark) -->
+            <div class="glass-card">
+              <div class="card-header">
+                <h3 class="card-title">Uploaded Reports & Photos</h3>
+              </div>
+              <div id="doc-image-preview">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 5: DEDICATED DOCTOR REGISTRATION PAGE
+         =============================================================== -->
+    <section id="view-doctor-register" class="portal-view">
+      <div style="max-width: 680px; margin: 0 auto;">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Doctor Registration & Verification</h3>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 3px;">
+                Fill in your personal, degree, certificate, and login details to access the Doctor Portal.
+              </p>
+            </div>
+            <span class="badge badge-emergency">Doctor Only</span>
+          </div>
+
+          <form id="doctor-register-form">
+            <div style="display: grid; grid-template-columns: 1.5fr 0.7fr; gap: 14px;">
+              <div class="input-group">
+                <label class="input-label">Doctor Full Name *</label>
+                <input type="text" id="doc-reg-name" class="input-field" placeholder="e.g. Dr. Priya Deshmukh" required>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Age *</label>
+                <input type="number" id="doc-reg-age" class="input-field" placeholder="23 - 99" min="23" max="99"
+                  step="1" inputmode="numeric" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="input-group">
+                <label class="input-label">Phone Number (10 digits) *</label>
+                <input type="tel" id="doc-reg-phone" class="input-field" placeholder="10-digit mobile number"
+                  pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" required>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Department *</label>
+                <select id="doc-reg-dept" class="input-field" required>
+                  <option value="General Medicine">General Medicine</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Cardiology">Cardiology</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                  <option value="ENT">ENT</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Medical Degree / Qualification *</label>
+              <input type="text" id="doc-reg-degree" class="input-field" placeholder="e.g. MBBS, MD (General Medicine)"
+                required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Medical Registration Certificate (JPG, PNG, or PDF) *</label>
+              <input type="file" id="doc-reg-certificate" class="input-field" accept="image/*,.pdf" required>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-top: 8px;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 10px;">
+                Login Credentials (for future Doctor sign-in)
+              </div>
+              <div class="input-group">
+                <label class="input-label">Username *</label>
+                <input type="text" id="doc-reg-username" class="input-field"
+                  placeholder="e.g. dr_priya (3-32 chars, letters/numbers/_)" minlength="3" maxlength="32" required
+                  autocomplete="username">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="input-group">
+                  <label class="input-label">Password *</label>
+                  <input type="password" id="doc-reg-password" class="input-field" placeholder="Minimum 6 characters"
+                    minlength="6" required autocomplete="new-password">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Confirm Password *</label>
+                  <input type="password" id="doc-reg-confirm-password" class="input-field"
+                    placeholder="Re-enter password" minlength="6" required autocomplete="new-password">
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+              <button type="button" class="btn-secondary"
+                onclick="App.switchRole('kiosk'); App.openLoginModal('DOCTOR');">&larr; Back to Doctor Login</button>
+              <button type="submit" id="btn-doc-reg-submit" class="btn-primary" style="flex: 1;">
+                Register Doctor Account &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 6: DEDICATED RECEPTION / ADMIN REGISTRATION PAGE
+         =============================================================== -->
+    <section id="view-admin-register" class="portal-view">
+      <div style="max-width: 680px; margin: 0 auto;">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Reception Admin Registration</h3>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 3px;">
+                Register your Receptionist / Admin credentials. All registered admins share the common Reception Queue
+                page.
+              </p>
+            </div>
+            <span class="badge badge-priority">Reception Admin</span>
+          </div>
+
+          <form id="admin-register-form">
+            <div style="display: grid; grid-template-columns: 1.5fr 0.7fr; gap: 14px;">
+              <div class="input-group">
+                <label class="input-label">Full Name *</label>
+                <input type="text" id="adm-reg-name" class="input-field" placeholder="e.g. Sneha Kulkarni" required>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Age *</label>
+                <input type="number" id="adm-reg-age" class="input-field" placeholder="18 - 99" min="18" max="99"
+                  step="1" inputmode="numeric" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="input-group">
+                <label class="input-label">Phone Number (10 digits) *</label>
+                <input type="tel" id="adm-reg-phone" class="input-field" placeholder="10-digit mobile number"
+                  pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" required>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Reception Desk / Counter</label>
+                <input type="text" id="adm-reg-room" class="input-field" value="Reception Desk 1"
+                  placeholder="e.g. Reception Desk 1">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Staff ID / Verification Document (JPG, PNG, or PDF) *</label>
+              <input type="file" id="adm-reg-certificate" class="input-field" accept="image/*,.pdf" required>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-top: 8px;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 10px;">
+                Login Credentials (for Reception sign-in)
+              </div>
+              <div class="input-group">
+                <label class="input-label">Username *</label>
+                <input type="text" id="adm-reg-username" class="input-field"
+                  placeholder="e.g. rec_sneha (3-32 chars, letters/numbers/_)" minlength="3" maxlength="32" required
+                  autocomplete="username">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="input-group">
+                  <label class="input-label">Password *</label>
+                  <input type="password" id="adm-reg-password" class="input-field" placeholder="Minimum 6 characters"
+                    minlength="6" required autocomplete="new-password">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Confirm Password *</label>
+                  <input type="password" id="adm-reg-confirm-password" class="input-field"
+                    placeholder="Re-enter password" minlength="6" required autocomplete="new-password">
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+              <button type="button" class="btn-secondary"
+                onclick="App.switchRole('kiosk'); App.openLoginModal('ADMIN');">&larr; Back to Reception Login</button>
+              <button type="submit" id="btn-adm-reg-submit" class="btn-primary" style="flex: 1;">
+                Register Reception Account &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===============================================================
+       MODALS
+       =============================================================== -->
+
+  <!-- Returning Patient Lookup Modal -->
+  <div id="lookup-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-weight: 700; color: #0f172a;">Returning Patient Identity Lookup</h3>
+        <button class="btn-icon"
+          onclick="document.getElementById('lookup-modal').classList.remove('active')">&times;</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+        Enter the patient's persistent <b>MediID</b> (e.g. MK-2026-104928) or <b>10-digit registered mobile number</b>.
+      </p>
+      <div class="input-group">
+        <label class="input-label">MediID / Phone Number</label>
+        <input type="text" id="lookup-query-input" class="input-field" placeholder="e.g. MK-2026-104928 or 9876543210">
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn-secondary" style="flex: 1;"
+          onclick="document.getElementById('lookup-modal').classList.remove('active')">Cancel</button>
+        <button id="btn-do-lookup" class="btn-primary" style="flex: 2;">Lookup Patient Record &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reception Assignment Modal -->
+  <div id="assign-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-weight: 700; color: #0f172a;">Assign Patient to Doctor / Room</h3>
+        <button class="btn-icon"
+          onclick="document.getElementById('assign-modal').classList.remove('active')">&times;</button>
+      </div>
+      <div style="margin-bottom: 16px;">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Patient:</span>
+        <div id="assign-patient-name" style="font-weight: 700; color: #38bdf8; font-size: 1.05rem;">-</div>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Department</label>
+        <select id="assign-dept" class="input-field">
+          <option value="General Medicine">General Medicine</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="ENT">ENT</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Assign to Doctor</label>
+        <select id="assign-doctor" class="input-field">
+          <option value="">Loading registered doctors...</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Assigned OPD Room Number</label>
+        <input type="text" id="assign-room" class="input-field" placeholder="e.g. OPD Room 101, Room 104, Room 201">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Triage Priority Override</label>
+        <select id="assign-priority" class="input-field">
+          <option value="NORMAL">NORMAL TRIAGE</option>
+          <option value="PRIORITY">HIGH PRIORITY</option>
+          <option value="EMERGENCY">CRITICAL / EMERGENCY</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button class="btn-secondary" style="flex: 1;"
+          onclick="document.getElementById('assign-modal').classList.remove('active')">Cancel</button>
+        <button id="btn-save-assign" class="btn-primary" style="flex: 2;">Confirm Queue Assignment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reception Patient Triage & Vitals Details Modal -->
+  <div id="reception-details-modal" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 620px; max-height: 90vh; overflow-y: auto;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <h3 id="rd-patient-name" style="font-weight: 800; color: #0f172a; font-size: 1.2rem; margin: 0;">-</h3>
+            <span id="rd-token-badge" class="badge" style="background:#0284c7; color:#fff; font-weight:800;">Token
+              #001</span>
+            <span id="rd-priority-badge" class="badge badge-priority">NORMAL</span>
+          </div>
+          <div id="rd-patient-meta" style="font-size: 0.82rem; color: #64748b; margin-top: 4px;">-</div>
+        </div>
+        <button class="btn-icon"
+          onclick="document.getElementById('reception-details-modal').classList.remove('active')">&times;</button>
+      </div>
+
+      <!-- Quick Summary Cards -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+          <div style="font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Department &
+            Room</div>
+          <div id="rd-dept-room" style="font-weight: 700; color: #0f172a; margin-top: 2px;">-</div>
+        </div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+          <div style="font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Intake Origin &
+            Staff</div>
+          <div id="rd-intake-origin" style="font-weight: 700; color: #0f172a; margin-top: 2px;">-</div>
+        </div>
+      </div>
+
+      <!-- Attendant Info -->
+      <div id="rd-attendant-card"
+        style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px; margin-bottom: 14px;">
+        <div style="font-size: 0.72rem; color: #166534; font-weight: 700; text-transform: uppercase;">Accompanying
+          Attendant / Relative</div>
+        <div id="rd-attendant-text" style="font-weight: 600; color: #14532d; font-size: 0.9rem; margin-top: 2px;">-
+        </div>
+      </div>
+
+      <!-- Recorded Vitals Grid -->
+      <div style="margin-bottom: 14px;">
+        <div
+          style="font-size: 0.75rem; color: #475569; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
+          🩺 Vitals Recorded by Intake Nurse
+        </div>
+        <div id="rd-vitals-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+          <!-- dynamically rendered in admin.js -->
+        </div>
+      </div>
+
+      <!-- Chief Complaint -->
+      <div style="margin-bottom: 14px;">
+        <div
+          style="font-size: 0.75rem; color: #475569; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
+          Chief Complaint</div>
+        <div id="rd-complaint"
+          style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; font-size: 0.9rem; color: #1e293b; font-weight: 500;">
+          -</div>
+      </div>
+
+      <!-- Staff Triage Notes -->
+      <div id="rd-notes-section" style="margin-bottom: 14px;">
+        <div
+          style="font-size: 0.75rem; color: #475569; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
+          Staff / Nurse Triage Notes</div>
+        <div id="rd-notes"
+          style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 8px 12px; font-size: 0.88rem; color: #92400e;">
+          -</div>
+      </div>
+
+      <!-- Doctor / Test Referral Instructions -->
+      <div id="rd-doctor-notes-section" style="display: none; margin-bottom: 14px;">
+        <div
+          style="font-size: 0.75rem; color: #6d28d9; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">
+          Doctor Diagnosis / Test Instructions</div>
+        <div id="rd-doctor-notes"
+          style="background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 6px; padding: 8px 12px; font-size: 0.88rem; color: #4c1d95;">
+          -</div>
+      </div>
+
+      <!-- Assistance Tags -->
+      <div id="rd-tags-section" style="margin-bottom: 16px;">
+        <div
+          style="font-size: 0.75rem; color: #475569; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">
+          Special Assistance Flags</div>
+        <div id="rd-tags-container" style="display: flex; flex-wrap: wrap; gap: 6px;">-</div>
+      </div>
+
+      <div
+        style="display: flex; gap: 10px; margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+        <button class="btn-secondary" style="flex: 1;"
+          onclick="document.getElementById('reception-details-modal').classList.remove('active')">Close</button>
+        <button id="rd-btn-slip" class="btn-primary" style="flex: 1.5;">Print Thermal Slip &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Staff Authentication Modal (Admin & Doctor Login) -->
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div
+            style="width: 36px; height: 36px; border-radius: var(--radius-sm); background: #f0f9ff; border: 1px solid #bae6fd; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              style="width: 20px; height: 20px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="login-modal-title" style="font-weight: 800; color: #0f172a; font-size: 1.15rem;">Staff Access
+              Required</h3>
+            <p id="login-modal-subtitle" style="font-size: 0.8rem; color: var(--text-muted);">Please enter your
+              credentials to access this portal.</p>
+          </div>
+        </div>
+        <button id="btn-close-login" class="btn-icon">&times;</button>
+      </div>
+
+      <!-- Target Role Pill Indicator -->
+      <div
+        style="background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Authenticating For:</span>
+        <span id="login-target-role" class="badge badge-priority">ADMIN ACCESS</span>
+      </div>
+
+      <form id="staff-login-form">
+        <div class="input-group">
+          <label class="input-label">Username</label>
+          <input type="text" id="login-username" class="input-field" placeholder="Enter username" required
+            autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <input type="password" id="login-password" class="input-field" placeholder="Enter password" required
+            autocomplete="current-password">
+        </div>
+
+        <!-- Reception Admin Registration Link (Admin login only) -->
+        <div id="admin-register-cta"
+          style="display: none; margin-top: 14px; margin-bottom: 20px; padding: 12px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); text-align: center;">
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
+            New Reception Staff / Admin? Register your account to access the shared Reception page.
+          </div>
+          <button type="button" class="btn-secondary" style="width: 100%; justify-content: center;"
+            onclick="App.openAdminRegistrationPage()">
+            Register New Reception Admin &rarr;
+          </button>
+        </div>
+
+        <!-- Doctor Registration Link (Doctor login only) -->
+        <div id="doctor-register-cta"
+          style="display: none; margin-top: 14px; margin-bottom: 20px; padding: 12px; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); text-align: center;">
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
+            New Doctor? Register with your Name, Age, Phone, Degree &amp; Certificate first.
+          </div>
+          <button type="button" class="btn-secondary" style="width: 100%; justify-content: center;"
+            onclick="App.openDoctorRegistrationPage()">
+            Register New Doctor Account &rarr;
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn-secondary" style="flex: 1;"
+            onclick="App.pendingRole = null; document.getElementById('login-modal').classList.remove('active'); App.switchRole(App.currentRole || 'kiosk');">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex: 2;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            Sign In & Access
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Status Modal -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-weight: 700; color: #0f172a;">MediKiosk System Architecture & Settings</h3>
+        <button id="btn-close-settings" class="btn-icon">&times;</button>
+      </div>
+
+      <div
+        style="background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 20px; font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">AI Case-Taking Engine:</span>
+          <span id="status-ai-mode" style="font-weight: 700; color: var(--primary);">Checking...</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">OCR Vision Pipeline:</span>
+          <span id="status-ocr-mode" style="font-weight: 700; color: #16a34a;">Ready (Tesseract)</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span style="color: var(--text-muted);">Total Registered Patients:</span>
+          <span id="status-total-patients" style="font-weight: 700; color: #0f172a;">0</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Daily Encounters:</span>
+          <span id="status-total-encounters" style="font-weight: 700; color: #0f172a;">0</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Google Gemini API Key (Optional)</label>
+        <input type="password" id="settings-gemini-key" class="input-field"
+          placeholder="AIzaSy... (Leave empty for offline clinical rule engine)">
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
+          When empty, the system automatically uses the high-precision Clinical Rule-Bounded NLP engine without needing
+          an internet connection.
+        </p>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button id="btn-save-gemini-key" class="btn-primary" style="width: 100%;">Save API Key Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live SQLite Database Inspector Modal -->
+  <div id="db-inspector-modal" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 960px; width: 95%;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background: rgba(2, 132, 199, 0.15); color: #0284c7; padding: 8px; border-radius: 8px;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+              style="width: 24px; height: 24px;">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+          </div>
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: #0f172a; margin: 0;">Backend SQLite Live Database
+              Inspector</h3>
+            <div style="font-size: 0.78rem; color: #64748b;">Active DB: <code
+                style="color: #0284c7; font-weight: 700;">data/medikiosk.db</code> | Engine: <span
+                style="font-weight:700; color:#10b981;">sqlite3 (WAL Mode) & sqlite-web</span></div>
+          </div>
+        </div>
+        <button type="button" class="btn-icon" onclick="DbInspectorController.closeModal()">&times;</button>
+      </div>
+
+      <!-- Table Selection Tabs -->
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <div id="db-table-tabs" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <!-- Populated dynamically: patients, encounters, medical_attachments, users -->
+        </div>
+        <button type="button" class="btn-secondary" style="font-size: 0.78rem; padding: 6px 10px;"
+          onclick="DbInspectorController.loadTables(); DbInspectorController.loadTableData(DbInspectorController.activeTable);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            style="width: 14px; height: 14px; display: inline; vertical-align: middle;">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Refresh DB
+        </button>
+      </div>
+
+      <!-- Custom SQL Query Bar -->
+      <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+        <input type="text" id="db-custom-query" class="input-field"
+          placeholder="Run read-only SQL: e.g. SELECT * FROM encounters ORDER BY created_at DESC"
+          style="font-family: monospace; font-size: 0.82rem;">
+        <button type="button" class="btn-primary" style="padding: 6px 14px; font-size: 0.82rem; white-space: nowrap;"
+          onclick="DbInspectorController.executeQuery()">Run Query</button>
+      </div>
+
+      <div id="db-inspector-count" style="font-size: 0.78rem; color: #64748b; font-weight: 600; margin-bottom: 6px;">
+        Loading live data...
+      </div>
+
+      <!-- Live Records Table Container -->
+      <div
+        style="max-height: 380px; overflow-x: auto; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: var(--radius-sm); background: #ffffff;">
+        <table class="admin-table" style="font-size: 0.76rem; width: 100%;">
+          <thead id="db-inspector-thead" style="background: #f1f5f9; position: sticky; top: 0; z-index: 2;">
+            <!-- Dynamic columns -->
+          </thead>
+          <tbody id="db-inspector-tbody">
+            <!-- Dynamic records -->
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+        <div style="font-size: 0.75rem; color: #64748b;">
+          CLI Web GUI available: run <code
+            style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 700;">python -m sqlite_web data/medikiosk.db</code>
+        </div>
+        <button type="button" class="btn-secondary" onclick="DbInspectorController.closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js?v=12"></script>
+  <script src="/js/kiosk.js?v=12"></script>
+  <script src="/js/assisted.js?v=12"></script>
+  <script src="/js/admin.js?v=12"></script>
+  <script src="/js/doctor.js?v=12"></script>
+  <script src="/js/app.js?v=12"></script>
+</body>
+
+</html>
